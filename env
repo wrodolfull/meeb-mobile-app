@@ -1,108 +1,56 @@
 # ============================================
-# VARIÁVEIS DE AMBIENTE - CHATWOOT MOBILE APP
+# FIREBASE - NOTIFICAÇÕES PUSH (Obrigatório)
 # ============================================
-# Copie este arquivo para .env e preencha com seus valores
-# IMPORTANTE: Nunca commite o arquivo .env no Git!
-# 
-# No Windows PowerShell:
-# Copy-Item env.example .env
-#
-# No Linux/Mac:
-# cp env.example .env
 
-# ============================================
-# FIREBASE - NOTIFICAÇÕES PUSH (OBRIGATÓRIO)
-# ============================================
-# Para notificações push funcionarem, você PRECISA configurar o Firebase
-# 
-# PASSO 1: Criar projeto no Firebase Console
-# 1. Acesse: https://console.firebase.google.com/
-# 2. Clique em "Adicionar projeto" ou selecione um projeto existente
-# 3. Siga o assistente de criação do projeto
-#
-# PASSO 2: Adicionar apps Android e iOS
-# Para Android:
-# 1. No Firebase Console, clique em "Adicionar app" > Android
-# 2. Registre o app com package name: com.chatwoot.app (ou o seu customizado)
-# 3. Baixe o arquivo google-services.json
-# 4. Coloque o arquivo na raiz do projeto: ./google-services.json
-# 5. Defina a variável abaixo com o caminho relativo:
+# ANDROID — Caminho do google-services.json
+# Esse arquivo deve ser do app registrado como:
+# package: com.meeb.app
 EXPO_PUBLIC_ANDROID_GOOGLE_SERVICES_FILE=./google-services.json
 
-# Para iOS:
-# 1. No Firebase Console, clique em "Adicionar app" > iOS
-# 2. Registre o app com Bundle ID: com.chatwoot.app (ou o seu customizado)
-# 3. Baixe o arquivo GoogleService-Info.plist
-# 4. Coloque o arquivo na raiz do projeto: ./GoogleService-Info.plist
-# 5. Defina a variável abaixo com o caminho relativo:
+# iOS — Caminho do GoogleService-Info.plist
+# Esse arquivo deve ser do app registrado como:
+# bundleIdentifier: com.meeb.app
 EXPO_PUBLIC_IOS_GOOGLE_SERVICES_FILE=./GoogleService-Info.plist
 
-# PASSO 3: Habilitar Cloud Messaging (FCM)
-# 1. No Firebase Console, vá em "Cloud Messaging"
-# 2. Certifique-se de que o Cloud Messaging está habilitado
-# 3. Para iOS, você também precisa configurar o APNs (Apple Push Notification service)
-#    - Vá em Configurações do Projeto > Cloud Messaging > iOS
-#    - Faça upload do certificado APNs ou configure a autenticação
 
 # ============================================
-# EXPO EAS BUILD (OPCIONAL mas recomendado)
+# EXPO EAS BUILD
 # ============================================
-# Project ID do Expo EAS
-# Obtenha em: https://expo.dev/accounts/[seu-usuario]/projects/[seu-projeto]/settings
-# Ou execute: eas init (se ainda não tiver configurado)
-EXPO_PUBLIC_PROJECT_ID=
+
+# Project ID do EAS (preencha depois de rodar eas init)
+EXPO_PUBLIC_PROJECT_ID=588a1e12-ef7b-4a88-b388-4d3e8f1b94c6
+
 
 # ============================================
-# SENTRY - MONITORAMENTO DE ERROS (OPCIONAL)
+# SENTRY (Opcional)
 # ============================================
-# Para obter essas informações:
-# 1. Acesse: https://sentry.io/
-# 2. Crie uma conta ou faça login
-# 3. Crie um projeto
-# 4. Vá em Settings > Projects > [Seu Projeto] > Client Keys (DSN)
-# 5. Copie o DSN e cole abaixo:
+
 EXPO_PUBLIC_SENTRY_DSN=
-
-# Nome da organização no Sentry
-# Exemplo: minha-empresa
 EXPO_PUBLIC_SENTRY_ORG_NAME=
+EXPO_PUBLIC_SENTRY_PROJECT_NAME=meeb-app
 
-# Nome do projeto no Sentry
-# Exemplo: chatwoot-mobile
-EXPO_PUBLIC_SENTRY_PROJECT_NAME=
 
 # ============================================
-# ANALYTICS - JUNE (OPCIONAL)
+# ANALYTICS (Opcional)
 # ============================================
-# Para analytics com June.so
-# 1. Acesse: https://www.june.so/
-# 2. Crie uma conta e projeto
-# 3. Obtenha o SDK Key nas configurações do projeto
+
 EXPO_PUBLIC_JUNE_SDK_KEY=
 
-# ============================================
-# CHATWOOT WIDGET (OPCIONAL)
-# ============================================
-# Token do widget do Chatwoot
-# Obtenha no painel do Chatwoot: Settings > Inboxes > [Seu Inbox] > Settings
-EXPO_PUBLIC_CHATWOOT_WEBSITE_TOKEN=
 
-# URL base do Chatwoot para o widget
-# Exemplo: https://chat.bridgesolucoes.com.br
+# ============================================
+# CHATWOOT WIDGET (Opcional)
+# ============================================
+
+EXPO_PUBLIC_CHATWOOT_WEBSITE_TOKEN=
 EXPO_PUBLIC_CHATWOOT_BASE_URL=https://chat.bridgesolucoes.com.br
 
-# ============================================
-# CONFIGURAÇÕES GERAIS (OPCIONAL)
-# ============================================
-# Slug do app no Expo
-# Padrão: chatwoot-mobile
-EXPO_PUBLIC_APP_SLUG=Meeb-app
 
-# Versão mínima do Chatwoot requerida
-# Exemplo: 2.0.0
-EXPO_PUBLIC_MINIMUM_CHATWOOT_VERSION=
+# ============================================
+# CONFIGURAÇÕES GERAIS
+# ============================================
 
-# Habilitar Storybook (para desenvolvimento)
-# Valores: 'true' ou 'false'
+EXPO_PUBLIC_APP_SLUG=meeb-app
+EXPO_PUBLIC_MINIMUM_CHATWOOT_VERSION=2.0.0
+
+# Storybook desativado para produção
 EXPO_STORYBOOK_ENABLED=false
-
