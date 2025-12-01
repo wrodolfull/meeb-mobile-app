@@ -20,8 +20,8 @@ interface SettingsState {
   pushToken: string;
 }
 const initialState: SettingsState = {
-  baseUrl: 'app.chatwoot.com',
-  installationUrl: 'https://app.chatwoot.com/',
+  baseUrl: 'chat.bridgesolucoes.com.br',
+  installationUrl: 'https://chat.bridgesolucoes.com.br/',
   uiFlags: {
     isSettingUrl: false,
     isUpdating: false,

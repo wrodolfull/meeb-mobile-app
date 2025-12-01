@@ -2,13 +2,13 @@ import { ExpoConfig, ConfigContext } from 'expo/config';
 
 export default ({ config }: ConfigContext): ExpoConfig => {
   return {
-    name: 'Chatwoot',
+    name: 'Meeb',
     slug: process.env.EXPO_PUBLIC_APP_SLUG || 'chatwoot-mobile',
     version: '4.3.10',
     orientation: 'portrait',
     icon: './assets/icon.png',
     userInterfaceStyle: 'light',
-    newArchEnabled: false,
+    newArchEnabled: true,
     scheme: 'chatwootapp',
     splash: {
       image: './assets/splash.png',
@@ -40,7 +40,10 @@ export default ({ config }: ConfigContext): ExpoConfig => {
       package: 'com.chatwoot.app',
       permissions: ['android.permission.CAMERA', 'android.permission.RECORD_AUDIO'],
       // Please use the relative path to the google-services.json file
-      googleServicesFile: process.env.EXPO_PUBLIC_ANDROID_GOOGLE_SERVICES_FILE,
+      // Tornado opcional para desenvolvimento - defina EXPO_PUBLIC_ANDROID_GOOGLE_SERVICES_FILE se tiver o arquivo
+      ...(process.env.EXPO_PUBLIC_ANDROID_GOOGLE_SERVICES_FILE && {
+        googleServicesFile: process.env.EXPO_PUBLIC_ANDROID_GOOGLE_SERVICES_FILE,
+      }),
       intentFilters: [
         {
           action: 'VIEW',
@@ -84,8 +87,10 @@ export default ({ config }: ConfigContext): ExpoConfig => {
           organization: process.env.EXPO_PUBLIC_SENTRY_ORG_NAME,
         },
       ],
-      '@react-native-firebase/app',
-      '@react-native-firebase/messaging',
+      // Firebase plugins apenas se google-services.json estiver configurado
+      ...(process.env.EXPO_PUBLIC_ANDROID_GOOGLE_SERVICES_FILE || process.env.EXPO_PUBLIC_IOS_GOOGLE_SERVICES_FILE
+        ? ['@react-native-firebase/app', '@react-native-firebase/messaging']
+        : []),
       [
         'expo-build-properties',
         {

@@ -50,7 +50,8 @@ export const settingsActions = {
 
         const installationUrl = extractDomain({ url });
         const INSTALLATION_URL = `${URL_TYPE}${installationUrl}/`;
-        const WEB_SOCKET_URL = `wss://${url}/cable`;
+        // Sempre usar app.chatwoot.com para WebSocket, independentemente da URL configurada
+        const WEB_SOCKET_URL = 'wss://app.chatwoot.com/cable';
         const isValid = await SettingsService.verifyInstallationUrl(INSTALLATION_URL);
 
         if (!isValid) {
